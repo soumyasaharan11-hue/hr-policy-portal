@@ -108,7 +108,7 @@ def check_my_leave_balance(config: RunnableConfig) -> str:
 
     rows = []
     emp_name = emp_id
-    with open("data/employee_leaves.csv", mode="r", encoding="utf-8") as f:
+    with open("employee_leaves.csv", mode="r", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["employee_id"] == emp_id:
                 emp_name = r["employee_name"]
@@ -132,7 +132,7 @@ def apply_leave(
     config: RunnableConfig = None,
 ) -> str:
     """
-    Applies for leave ('CL', 'SL', or 'EL') for the currently signed-in employee and updates data/employee_leaves.csv.
+    Applies for leave ('CL', 'SL', or 'EL') for the currently signed-in employee and updates employee_leaves.csv.
     - `reason` MUST be explicitly provided by the user (never guessed).
     - `medical_certificate_ref` is REQUIRED if `leave_type` is 'SL' and `days > 2`.
     """
@@ -155,7 +155,7 @@ def apply_leave(
             "certificate reference/note. Please ask the employee to provide it before approving."
         )
 
-    with open("data/employee_leaves.csv", mode="r", encoding="utf-8") as f:
+    with open("employee_leaves.csv", mode="r", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         fieldnames = reader.fieldnames
         records = list(reader)
@@ -184,7 +184,7 @@ def apply_leave(
     if not updated:
         return "Employee leave record not found."
 
-    with open("data/employee_leaves.csv", mode="w", newline="", encoding="utf-8") as f:
+    with open("employee_leaves.csv", mode="w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(records)
@@ -208,7 +208,7 @@ def check_my_reimbursements(config: RunnableConfig) -> str:
         return "Authentication required: Please sign in using the Employee Login panel on the left sidebar to view your reimbursement claims."
 
     rows = []
-    with open("data/reimbursement_claims.csv", mode="r", encoding="utf-8") as f:
+    with open("reimbursement_claims.csv", mode="r", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["employee_id"] == emp_id:
                 rows.append(
@@ -242,7 +242,7 @@ def process_reimbursement_claim(
     if not description.strip():
         return {"status": "error", "message": "Please provide a short expense description."}
 
-    with open("data/reimbursement_caps.csv", mode="r", encoding="utf-8") as f:
+    with open("reimbursement_caps.csv", mode="r", encoding="utf-8") as f:
         caps = {r["category"]: r for r in csv.DictReader(f)}
 
     if category not in caps:
@@ -277,7 +277,7 @@ def process_reimbursement_claim(
         else "Auto-Approved (Within Standard Limit)"
     )
 
-    with open("data/reimbursement_claims.csv", mode="a", newline="", encoding="utf-8") as f:
+    with open("reimbursement_claims.csv", mode="a", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(
             [claim_id, employee_id, category, amount_inr, description.strip(), approval_status]
@@ -295,7 +295,7 @@ def process_reimbursement_claim(
 @traceable(name="manager_decide_claim", run_type="tool")
 def manager_decide_claim(claim_id: str, decision: str) -> str:
     """Allows a manager to Approve or Reject an escalated HITL claim in CSV."""
-    with open("data/reimbursement_claims.csv", mode="r", encoding="utf-8") as f:
+    with open("reimbursement_claims.csv", mode="r", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         fieldnames = reader.fieldnames
         records = list(reader)
@@ -313,7 +313,7 @@ def manager_decide_claim(claim_id: str, decision: str) -> str:
     if not updated:
         return "Claim ID not found."
 
-    with open("data/reimbursement_claims.csv", mode="w", newline="", encoding="utf-8") as f:
+    with open("reimbursement_claims.csv", mode="w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(records)
