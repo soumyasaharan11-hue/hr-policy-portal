@@ -16,7 +16,7 @@ st.set_page_config(
 def load_employees() -> dict:
     employees = {}
 
-    with open("data/employee_leaves.csv", mode="r", encoding="utf-8") as f:
+    with open("employee_leaves.csv", mode="r", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             emp_id = r["employee_id"].strip()
 
