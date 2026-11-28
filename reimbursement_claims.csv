@@ -1,0 +1,10 @@
+claim_id,employee_id,category,amount_inr,description,status
+CLM-1001,EMP-101,Client Meal & Travel,4200,Jaipur client meeting train tickets,Approved
+CLM-1002,EMP-101,Internet & Telecom,1200,October broadband bill,Approved
+CLM-1003,EMP-102,Client Meal & Travel,13500,Mumbai conference flight,Approved
+CLM-1004,EMP-101,Medical & Dental,7500,Dental clinic receipt #204,Rejected by Manager
+CLM-3C35,EMP-101,Medical & Dental,11000,root canal,Approved by Manager
+CLM-F4B0,EMP-101,Client Meal & Travel,1500,coffee with client,Auto-Approved (Within Standard Limit)
+CLM-09A1,EMP-101,Medical & Dental,1500,doctors appointment,Auto-Approved (Within Standard Limit)
+CLM-8F2A,EMP-101,Medical & Dental,10000,doctors appointment,Rejected by Manager
+CLM-56E6,EMP-101,Wellness & Gym,1500,TEST,Auto-Approved (Within Standard Limit)

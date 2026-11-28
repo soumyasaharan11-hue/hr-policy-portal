@@ -1,0 +1,26 @@
+# Secrets & Environment Variables (CRITICAL - never push API keys)
+.env
+.env.*
+
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# Python Cache & Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local SQLite Memory Database (auto-created on server)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# macOS / Editor Files
+.DS_Store
+.vscode/
+.idea/

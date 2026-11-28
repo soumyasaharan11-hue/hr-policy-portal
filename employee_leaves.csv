@@ -1,0 +1,16 @@
+employee_id,employee_name,pin,leave_type,total_allocated,used_days,remaining_days
+EMP-101,Soumya Saharan,1111,CL,12,4,8
+EMP-101,Soumya Saharan,1111,SL,10,1,9
+EMP-101,Soumya Saharan,1111,EL,15,3,12
+EMP-102,Priya Nair,2222,CL,12,4,8
+EMP-102,Priya Nair,2222,SL,10,0,10
+EMP-102,Priya Nair,2222,EL,15,5,10
+EMP-103,Rohan Verma,3333,CL,12,6,6
+EMP-103,Rohan Verma,3333,SL,10,3,7
+EMP-103,Rohan Verma,3333,EL,15,0,15
+EMP-104,Ananya Iyer,4444,CL,12,1,11
+EMP-104,Ananya Iyer,4444,SL,10,2,8
+EMP-104,Ananya Iyer,4444,EL,15,4,11
+EMP-105,Kabir Mehta,5555,CL,12,5,7
+EMP-105,Kabir Mehta,5555,SL,10,5,5
+EMP-105,Kabir Mehta,5555,EL,15,2,13
