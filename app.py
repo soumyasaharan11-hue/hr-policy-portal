@@ -226,7 +226,7 @@ with tab_reimb:
         )
 
         with open(
-            "data/reimbursement_caps.csv",
+            "reimbursement_caps.csv",
             mode="r",
             encoding="utf-8",
         ) as f:
@@ -340,7 +340,7 @@ with tab_reimb:
         )
 
         with open(
-            "data/reimbursement_claims.csv",
+            "reimbursement_claims.csv",
             mode="r",
             encoding="utf-8",
         ) as f:
