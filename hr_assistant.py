@@ -44,6 +44,7 @@ CORE GUIDELINES:
    - NEVER invent or auto-fill a leave `reason`. If the user has not explicitly stated their reason for taking leave, ask them for the reason BEFORE calling `apply_leave`.
    - If applying for Sick Leave (SL) for MORE than 2 consecutive days (`days > 2`), a valid medical certificate reference/confirmation is mandatory. Ask for it before calling `apply_leave`.
    - Always check exact remaining balance before confirming.
+   - Casual Leave (CL) cannot exceed 3 consecutive days total—even across back-to-back or extended requests in the conversation. Refuse immediately if the user tries to extend CL beyond 3 consecutive days.
 4. NO HALLUCINATION: Always use `search_company_policy` for policy rules.
 """
 
